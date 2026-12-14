@@ -1,101 +1,75 @@
-# Ex.No:3(b) POLYMORPHISM
-
-## QUESTION:
-Write a Java program that calculates the area of different shapes using method overloading. Create a class AreaCalculator with:
-
-area(int side) for square
-
-area(int length, int breadth) for rectangle
-
-area(double radius) for circle
-
-<img width="447" height="180" alt="image" src="https://github.com/user-attachments/assets/28afedde-02fe-4562-8c03-3310286a0ab0" />
-
-
-
-## AIM:
-Create an AreaCalculator class using method overloading to calculate areas of a square, rectangle, and circle.
-
-
-## ALGORITHM :
-1. Start and import Scanner.
-
-
-2. Create prog class with overloaded area() methods for square, rectangle, and         circle.
-
-
-3. Read side, length & breadth, and radius from the user.
-
-
-4. Call the appropriate area() method for each shape.
-
-
-5. Display the areas and end the program.
-
-
-
-
+# Ex.No:3(C) ABSTRACTION
+4.	If attempts ≤ 3, score = 1000 - (attempts × 100)
+5.	Else score = 500.
+6.	Take user input for game type and relevant values.
+7.	Display the final score based on game type.
 
 
 
 ## PROGRAM:
  ```
 /*
-Program to implement a Polymorphism using Java
+Program to implement a Abstraction using Java
 Developed by: ATCHAYA B
 RegisterNumber: 212224220015
 */
 ```
 
 ## SOURCE CODE:
-
 ```
-import java.util.Scanner;
+import java.util.*;
 
-class prog {
+abstract class GameScore {
+    abstract int finalScore();
+}
 
-    void area(int side) {
-        System.out.println("Area of square: " + (side * side));
+class ArcadeGame extends GameScore {
+    int base, level;
+    ArcadeGame(int base, int level) {
+        this.base = base;
+        this.level = level;
     }
-
-    void area(int length, int breadth) {
-        System.out.println("Area of rectangle: " + (length * breadth));
+    int finalScore() {
+        return base + (level * 100);
     }
+}
 
-    void area(double radius) {
-        double result = Math.PI * radius * radius;
-        System.out.println("Area of circle: " + result);
+class PuzzleGame extends GameScore {
+    int attempts;
+    PuzzleGame(int attempts) {
+        this.attempts = attempts;
     }
+    int finalScore() {
+        if (attempts <= 3)
+            return 1000 - (attempts * 100);
+        else
+            return 500;
+    }
+}
 
+public class prog {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        prog obj = new prog();
-
-        int side = sc.nextInt();
-        obj.area(side);
-
-        int length = sc.nextInt();
-        int breadth = sc.nextInt();
-        obj.area(length, breadth);
-
-        double radius = sc.nextDouble();
-        obj.area(radius);
-
-        sc.close();
+        int type = sc.nextInt();
+        if (type == 1) {
+            int base = sc.nextInt();
+            int level = sc.nextInt();
+            ArcadeGame game = new ArcadeGame(base, level);
+            System.out.println(game.finalScore());
+        } else if (type == 2) {
+            int attempts = sc.nextInt();
+            PuzzleGame game = new PuzzleGame(attempts);
+            System.out.println(game.finalScore());
+        }
     }
 }
 ```
 
-
-
-
-
 ## OUTPUT:
+<img width="1147" height="386" alt="image" src="https://github.com/user-attachments/assets/4447ae81-3e1b-46a2-91a4-e2ad7316e6a6" />
 
-<img width="825" height="372" alt="image" src="https://github.com/user-attachments/assets/c42bf11f-b5fd-4d8a-83ed-5fa4850d2192" />
+## RESULT:
+The program successfully demonstrates abstraction and inheritance by computing the final score for different game types using subclass-specific logic.
 
 
 
-
-
-The program displays the area of the chosen shape based on the input values.
