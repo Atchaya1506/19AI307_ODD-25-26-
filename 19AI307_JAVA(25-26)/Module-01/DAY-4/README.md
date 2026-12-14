@@ -35,8 +35,8 @@ To write a Java program that reads an array of integers and counts how many elem
 ```
 /*
 Program to implement a Array concept using Java
-Developed by: I S ISHITA
-RegisterNumber: 212224220038
+Developed by: ATCHAYA B
+RegisterNumber: 212224220015
 */
 ```
 
